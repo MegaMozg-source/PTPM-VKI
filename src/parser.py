@@ -14,7 +14,7 @@ class ForumParser:
         return self.parse_html(response.text)
 
     def parse_html(self, html_content: str) -> list[dict]:
-        soup = BeautifulSoup(html_content, 'lxml')
+        soup = BeautifulSoup(html_content, 'html.parser')
         parsed_data = []
         comment_rows = soup.find_all('tr', class_='comtr')
 
