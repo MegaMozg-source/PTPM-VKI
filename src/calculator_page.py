@@ -1,0 +1,36 @@
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select
+
+class CalculatorPage:
+
+    URL = "https://zub.formake.ru/"
+
+    _INPUT_A = (By.CSS_SELECTOR, "input[ng-model='a']")
+    _INPUT_B = (By.CSS_SELECTOR, "input[ng-model='b']")
+    _SELECT_OPERATION = (By.CSS_SELECTOR, "select[ng-model='operation']")
+    _RESULT_DIV = (By.CSS_SELECTOR, ".result")
+
+    def __init__(self, driver):
+        self.driver = driver
+
+    def open(self):
+        self.driver.get(self.URL)
+
+    def enter_first_number(self, value):
+        el = self.driver.find_element(*self._INPUT_A)
+        el.clear()
+        el.send_keys(str(value))
+
+    def enter_second_number(self, value):
+        el = self.driver.find_element(*self._INPUT_B)
+        el.clear()
+        el.send_keys(str(value))
+
+    def select_operation(self, op: str):
+        """op: '+', '-', '*', '/'"""
+        select_el = self.driver.find_element(*self._SELECT_OPERATION)
+        Select(select_el).select_by_visible_text(op)
+
+    def get_result(self) -> str:
+        """Возвращает полную строку результата, например '10 + 5 = 15'"""
+        return self.driver.find_element(*self._RESULT_DIV).text
