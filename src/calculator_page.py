@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import Select
+from selenium.webdriver.support.ui import Select, WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 class CalculatorPage:
 
@@ -34,3 +35,10 @@ class CalculatorPage:
     def get_result(self) -> str:
         """Возвращает полную строку результата, например '10 + 5 = 15'"""
         return self.driver.find_element(*self._RESULT_DIV).text
+
+    def wait_for_result(self, expected_text: str, timeout: int = 5) -> str:
+
+        wait = WebDriverWait(self.driver, timeout)
+
+        wait.until(EC.text_to_be_present_in_element(self._RESULT_DIV, expected_text))
+        return self.get_result()
